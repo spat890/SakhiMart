@@ -8,17 +8,17 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="{{ url_for('index') }}">🌸 SakhiMart</a>
+  <a class="brand" href="{{ url_for('main.index') }}">🌸 SakhiMart</a>
   <nav>
-    <a href="{{ url_for('index') }}">Marketplace</a>
+    <a href="{{ url_for('main.index') }}">Marketplace</a>
     {% if g.user %}
       <span class="welcome">Hello, {{ g.user.name }}</span>
-      <form method="post" action="{{ url_for('logout') }}" class="inline-form">
+      <form method="post" action="{{ url_for('main.logout') }}" class="inline-form">
         <button type="submit" class="nav-button">Logout</button>
       </form>
     {% else %}
-      <a href="{{ url_for('login') }}">Login</a>
-      <a href="{{ url_for('register') }}">Register</a>
+      <a href="{{ url_for('main.login') }}">Login</a>
+      <a href="{{ url_for('main.register') }}">Register</a>
     {% endif %}
   </nav>
 </header>

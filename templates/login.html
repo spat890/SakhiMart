@@ -1,10 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Login · SakhiMart{% endblock %}
 {% block content %}
-<section class="auth-card"><p class="eyebrow">WELCOME BACK</p><h1>Login</h1>
-<form method="post">
-<label>Username<input name="username" required autocomplete="username"></label>
-<label>Password<input type="password" name="password" required autocomplete="current-password"></label>
-<button type="submit">Login</button>
-</form><p>New here? <a href="{{ url_for('main.register') }}">Create an account</a></p></section>
+<section class="auth-card">
+  <p class="eyebrow">WELCOME BACK</p><h1>Login</h1>
+  <form method="post" action="{{ url_for('main.login') }}">
+    <label>10-digit phone number<input name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" value="{{ phone }}" required autocomplete="tel"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+    <button type="submit">Login</button>
+  </form>
+  <p>New here? <a href="{{ url_for('main.register') }}">Create an account</a></p>
+  <div class="demo-credentials"><strong>Local demo account</strong><br>Phone: {{ demo_phone if demo_phone is defined else "9000000000" }}<br>Password: {{ demo_password if demo_password is defined else "sakhi123" }}</div>
+</section>
 {% endblock %}

@@ -85,6 +85,8 @@ def balance_for(user_id):
 def validate_product(name, price, stock):
     if not name:
         return "Product name is required."
+    if len(name) > 100:
+        return "Product name must be 100 characters or fewer."
     try:
         price_value = float(price)
         stock_value = int(stock)
@@ -92,8 +94,8 @@ def validate_product(name, price, stock):
         return "Price must be a number and stock must be a whole number."
     if not math.isfinite(price_value) or price_value <= 0:
         return "Price must be a finite number greater than zero."
-    if stock_value < 0:
-        return "Stock cannot be negative."
+    if stock_value < 0 or stock_value > 1_000_000_000:
+        return "Stock must be between 0 and 1,000,000,000."
     return None
 
 
@@ -327,6 +329,7 @@ def create_app(db_path=None):
         DATABASE=str(db_path or DB_PATH),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
+        ADVISOR_ENABLED=False,
     )
     app.teardown_appcontext(close_db)
     app.register_blueprint(main)
@@ -336,6 +339,7 @@ def create_app(db_path=None):
     try:
         from ai.business_advisor.dashboard import advisor_bp
         app.register_blueprint(advisor_bp)
+        app.config["ADVISOR_ENABLED"] = True
     except ImportError as exc:
         app.logger.warning("Business Advisor unavailable: %s", exc)
 

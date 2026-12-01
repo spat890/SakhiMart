@@ -22,7 +22,9 @@
       <a href="{{ url_for('main.login') }}">Login</a>
       <a href="{{ url_for('main.register') }}">Register</a>
     {% endif %}
-    <a href="{{ url_for('advisor.dashboard') }}">Business Advisor</a>
+    {% if config.ADVISOR_ENABLED %}
+      <a href="{{ url_for('advisor.dashboard') }}">Business Advisor</a>
+    {% endif %}
   </nav>
 </header>
 <main class="container">

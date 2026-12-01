@@ -126,6 +126,18 @@ def test_product_requires_login(client):
     assert b"Please login" in response.data
 
 
+def test_product_rejects_overlong_name(client):
+    register(client)
+    login(client)
+    response = client.post(
+        "/products",
+        data={"name": "x" * 101, "price": "10", "stock": "1"},
+        follow_redirects=True,
+    )
+    assert b"100 characters or fewer" in response.data
+    assert b"Product saved" not in response.data
+
+
 def test_advisor_route(client):
     response = client.get("/advisor/")
     assert response.status_code == 200
